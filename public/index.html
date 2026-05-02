@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DeinKFZPartner Check" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>DeinKFZPartner Check</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ========== Design-System: DeinKFZPartner ========== */
+    :root {
+      --bg:           #0A0A0A;
+      --bg-elev:      #141414;
+      --card:         #1A1A1A;
+      --card-hover:   #222222;
+      --border:       #2A2A2A;
+      --text:         #FFFFFF;
+      --text-dim:     #A3A3A3;
+      --text-faint:   #6B6B6B;
+      --accent:       #FFD600;
+      --accent-hover: #FFE033;
+      --on-accent:    #0A0A0A;
+      --green:        #22C55E;
+      --red:          #EF4444;
+      --orange:       #F97316;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overscroll-behavior: none;
+    }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* App-Container — wirkt auf Desktop wie Phone-Frame */
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+      padding-top: env(safe-area-inset-top);
+    }
+
+    /* ========== Header ========== */
+    .header {
+      padding: 20px 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 50;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand .dot { color: var(--accent); }
+    .step-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--on-accent);
+      letter-spacing: 0.05em;
+    }
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .back-btn:hover { color: var(--accent); }
+
+    /* ========== Hero ========== */
+    .hero {
+      padding: 28px 20px 24px;
+    }
+    .hero h1 {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .hero h1 .accent { color: var(--accent); }
+    .hero p {
+      color: var(--text-dim);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* ========== Tabs ========== */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 0 20px;
+      margin-bottom: 12px;
+    }
+    .tab {
+      flex: 1;
+      padding: 12px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
+    }
+
+    /* ========== Inputs ========== */
+    .field {
+      padding: 0 20px;
+      margin-bottom: 16px;
+    }
+    .label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .input, .textarea {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      transition: border-color 0.15s;
+    }
+    .input:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .textarea {
+      resize: vertical;
+      min-height: 120px;
+      line-height: 1.5;
+    }
+
+    /* ========== Buttons ========== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 16px 22px;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+      letter-spacing: 0.01em;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:disabled {
+      background: #5A5000;
+      color: #9A9A9A;
+      cursor: not-allowed;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: var(--card); }
+
+    .cta-bar {
+      padding: 12px 20px 24px;
+      position: sticky;
+      bottom: 0;
+      background: linear-gradient(180deg, transparent, var(--bg) 30%);
+    }
+
+    /* ========== Loading ========== */
+    .loading {
+      padding: 80px 20px;
+      text-align: center;
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      margin: 0 auto 20px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text {
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* ========== Cards ========== */
+    .stack { padding: 0 20px; display: flex; flex-direction: column; gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-title .icon { font-size: 14px; }
+
+    /* ========== Ampel-Banner ========== */
+    .ampel {
+      padding: 18px 20px;
+      border-radius: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      border: 1px solid;
+      margin: 0 20px 14px;
+    }
+    .ampel-gruen { background: rgba(34, 197, 94, 0.08); border-color: rgba(34, 197, 94, 0.4); }
+    .ampel-gelb  { background: rgba(255, 214, 0, 0.08); border-color: rgba(255, 214, 0, 0.5); }
+    .ampel-rot   { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.4); }
+    .ampel-icon {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .ampel-gruen .ampel-icon { background: var(--green); color: #022;}
+    .ampel-gelb  .ampel-icon { background: var(--accent); color: var(--on-accent);}
+    .ampel-rot   .ampel-icon { background: var(--red); color: #fff;}
+    .ampel-headline { font-size: 18px; font-weight: 800; margin-bottom: 4px; line-height: 1.2; }
+    .ampel-text { font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+
+    /* ========== Fahrzeug-Daten Liste ========== */
+    .data-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 14px;
+    }
+    .data-row { display: flex; flex-direction: column; gap: 2px; }
+    .data-key { font-size: 11px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.05em; }
+    .data-val { font-size: 14px; color: var(--text); font-weight: 600; word-break: break-word; }
+
+    /* ========== Pill / Badge ========== */
+    .pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .pill-red    { background: rgba(239,68,68,0.15);  color: #FCA5A5; }
+    .pill-yellow { background: rgba(255,214,0,0.15);  color: var(--accent); }
+    .pill-green  { background: rgba(34,197,94,0.15);  color: #86EFAC; }
+
+    /* ========== Rote Flagge Item ========== */
+    .flag {
+      display: flex;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(239,68,68,0.06);
+      border: 1px solid rgba(239,68,68,0.25);
+    }
+    .flag-icon { font-size: 18px; flex-shrink: 0; }
+    .flag-phrase { font-size: 13px; font-weight: 600; margin-bottom: 4px; line-height: 1.3; }
+    .flag-why { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+
+    /* ========== Fragen-Block (Copy-Paste) ========== */
+    .qbox {
+      background: var(--card);
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .qbox-text {
+      white-space: pre-wrap;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .copy-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--accent);
+      color: var(--on-accent);
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .copy-btn:hover { background: var(--accent-hover); }
+    .copy-btn.copied { background: var(--green); color: #fff; }
+
+    /* ========== Krankheiten ========== */
+    .krankheit {
+      background: var(--card);
+      border-left: 4px solid var(--orange);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .krankheit.hoch { border-left-color: var(--red); }
+    .krankheit.mittel { border-left-color: var(--accent); }
+    .krankheit.niedrig { border-left-color: var(--green); }
+    .krankheit-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+    .krankheit-titel { font-size: 14px; font-weight: 700; flex: 1; }
+    .krankheit-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .krankheit-detail { font-size: 12px; color: var(--text-dim); line-height: 1.5; margin-top: 6px; }
+    .krankheit-detail strong { color: var(--text); display: block; margin-top: 6px; margin-bottom: 2px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* ========== Checklisten-Akkordeon ========== */
+    .acc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .acc-head {
+      width: 100%;
+      padding: 16px 18px;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: left;
+    }
+    .acc-head .count { font-size: 12px; color: var(--text-dim); font-weight: 600; }
+    .acc-body { padding: 0 18px 16px; display: none; }
+    .acc.open .acc-body { display: block; }
+    .acc-arrow { transition: transform 0.2s; font-size: 18px; }
+    .acc.open .acc-arrow { transform: rotate(90deg); }
+
+    .check-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+    }
+    .check-item:first-child { border-top: none; }
+    .check-box {
+      width: 22px; height: 22px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.15s;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: transparent;
+    }
+    .check-item.done .check-box { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .check-item.done .check-titel { text-decoration: line-through; color: var(--text-faint); }
+    .check-titel { font-size: 14px; font-weight: 600; line-height: 1.3; margin-bottom: 4px; }
+    .check-wie { font-size: 12px; color: var(--text-dim); line-height: 1.5; margin-bottom: 4px; }
+    .check-rot { font-size: 11px; color: #FCA5A5; line-height: 1.4; padding-left: 14px; border-left: 2px solid var(--red); margin-top: 6px; }
+
+    /* ========== Empfehlung-Karte (groß) ========== */
+    .verdict {
+      padding: 22px;
+      border-radius: 16px;
+      text-align: center;
+      margin: 0 20px 14px;
+    }
+    .verdict-gruen { background: linear-gradient(135deg, #052e16 0%, #14532d 100%); border: 1px solid rgba(34,197,94,0.4); }
+    .verdict-gelb  { background: linear-gradient(135deg, #2A1F00 0%, #3E2D00 100%); border: 1px solid rgba(255,214,0,0.4); }
+    .verdict-rot   { background: linear-gradient(135deg, #2A0808 0%, #4A0E0E 100%); border: 1px solid rgba(239,68,68,0.4); }
+    .verdict-emoji { font-size: 36px; margin-bottom: 8px; line-height: 1; }
+    .verdict-headline { font-size: 22px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.01em; }
+    .verdict-text { font-size: 14px; color: var(--text-dim); line-height: 1.5; }
+
+    /* ========== Form Grid (Schritt 2) ========== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 0 20px;
+      margin-bottom: 16px;
+    }
+    .form-grid .full { grid-column: 1 / -1; }
+    .form-grid .label { margin-bottom: 6px; }
+
+    /* ========== Misc ========== */
+    .tagline {
+      padding: 0 20px 20px;
+      font-size: 12px;
+      color: var(--text-faint);
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+    .error-banner {
+      margin: 0 20px 14px;
+      padding: 14px 16px;
+      background: rgba(239,68,68,0.1);
+      border: 1px solid rgba(239,68,68,0.3);
+      border-radius: 10px;
+      font-size: 13px;
+      color: #FCA5A5;
+    }
+    .hidden { display: none !important; }
+    .fade-in { animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ========== Score Ring ========== */
+    .score-ring {
+      width: 64px; height: 64px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .score-ring svg { transform: rotate(-90deg); }
+    .score-ring-bg { stroke: var(--border); }
+    .score-ring-fg { stroke: var(--accent); transition: stroke-dashoffset 0.6s; }
+    .score-ring-text {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 800;
+    }
+
+    @media (min-width: 600px) {
+      .hero h1 { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- ============ HEADER ============ -->
+    <header class="header">
+      <div class="brand">DeinKFZPartner<span class="dot">.</span></div>
+      <span id="step-badge" class="step-badge">SCHRITT 1</span>
+    </header>
+
+    <!-- ============ SCREEN 1: ANALYSE-INPUT ============ -->
+    <section id="screen-input" class="screen">
+      <div class="hero">
+        <h1>Dein Auto.<br/>Dein Check.<br/><span class="accent">DeinKFZPartner.</span></h1>
+        <p>Bevor du loslegst — paste den Anzeigen-Link oder Text. Wir checken in 20 Sekunden, ob sich die Fahrt überhaupt lohnt.</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="url" role="tab" aria-selected="true">🔗 Link</button>
+        <button class="tab" data-tab="text" role="tab" aria-selected="false">📝 Text</button>
+      </div>
+
+      <div class="field" id="field-url">
+        <label class="label" for="urlInput">Anzeigen-URL</label>
+        <input class="input" id="urlInput" type="url" placeholder="https://www.mobile.de/... oder autoscout24.de/..." autocomplete="off" />
+      </div>
+
+      <div class="field hidden" id="field-text">
+        <label class="label" for="textInput">Anzeigen-Text</label>
+        <textarea class="textarea" id="textInput" placeholder="Anzeigentext hier einfügen — Titel, Beschreibung, Daten…"></textarea>
+      </div>
+
+      <div id="error-input" class="error-banner hidden"></div>
+
+      <div class="cta-bar">
+        <button class="btn btn-primary" id="btnAnalyze">Anzeige checken →</button>
+      </div>
+
+      <p class="tagline">Sicher kaufen. Vor der Fahrt checken.</p>
+    </section>
+
+    <!-- ============ LOADING ============ -->
+    <section id="screen-loading" class="screen hidden">
+      <div class="loading">
+        <div class="spinner"></div>
+        <div class="loading-text" id="loading-text">Analysiere die Anzeige…</div>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 2: ANALYSE-ERGEBNIS ============ -->
+    <section id="screen-result" class="screen hidden">
+      <div class="hero" style="padding-bottom: 8px;">
+        <h1 style="font-size: 22px;">Erste Analyse</h1>
+        <p>Schau dir das durch, kopier dann die Fragen unten an den Verkäufer.</p>
+      </div>
+
+      <div id="verdict-container"></div>
+
+      <div class="stack" id="result-stack"></div>
+
+      <div class="cta-bar">
+        <button class="btn btn-primary" id="btnToStep2">Weiter zu Schritt 2: Vor-Ort-Check →</button>
+        <button class="btn btn-ghost" id="btnNewAnalysis" style="margin-top: 10px;">Neue Anzeige analysieren</button>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 3: FAHRZEUG-EINGABE ============ -->
+    <section id="screen-vehicle" class="screen hidden">
+      <div class="header" style="position: relative; border: none; background: none;">
+        <button class="back-btn" id="btnBackToResult">← Zurück</button>
+      </div>
+      <div class="hero">
+        <h1 style="font-size: 24px;">Schritt 2: <span class="accent">Vor-Ort-Check</span></h1>
+        <p>Trag die Daten ein, die du jetzt kennst. Wir bauen dir die exakte Checkliste fürs Treffen.</p>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label class="label">Marke *</label>
+          <input class="input" id="v-marke" placeholder="z.B. VW" />
+        </div>
+        <div>
+          <label class="label">Modell *</label>
+          <input class="input" id="v-modell" placeholder="z.B. Golf 7" />
+        </div>
+        <div class="full">
+          <label class="label">Variante / Motor</label>
+          <input class="input" id="v-motor" placeholder="z.B. 1.4 TSI 122 PS" />
+        </div>
+        <div>
+          <label class="label">Baujahr</label>
+          <input class="input" id="v-baujahr" type="number" placeholder="2015" />
+        </div>
+        <div>
+          <label class="label">Erstzulassung</label>
+          <input class="input" id="v-ez" placeholder="MM/YYYY" />
+        </div>
+        <div>
+          <label class="label">Kilometerstand</label>
+          <input class="input" id="v-km" type="number" placeholder="92000" />
+        </div>
+        <div>
+          <label class="label">Vorbesitzer</label>
+          <input class="input" id="v-vorbesitzer" type="number" placeholder="2" />
+        </div>
+        <div class="full">
+          <label class="label">Antworten vom Verkäufer (kopier sie hier rein)</label>
+          <textarea class="textarea" id="v-antworten" placeholder="Was hat der Verkäufer auf deine Fragen geantwortet? — Falls noch nicht gefragt, einfach leer lassen."></textarea>
+        </div>
+      </div>
+
+      <div id="error-vehicle" class="error-banner hidden"></div>
+
+      <div class="cta-bar">
+        <button class="btn btn-primary" id="btnChecklist">Checkliste erstellen →</button>
+      </div>
+    </section>
+
+    <!-- ============ SCREEN 4: CHECKLISTE ============ -->
+    <section id="screen-checklist" class="screen hidden">
+      <div class="header" style="position: relative; border: none; background: none;">
+        <button class="back-btn" id="btnBackToVehicle">← Zurück</button>
+      </div>
+      <div class="hero" style="padding-bottom: 12px;">
+        <h1 style="font-size: 22px;">Deine Vor-Ort-Checkliste</h1>
+        <p id="check-fahrzeug-label" style="color: var(--accent); font-weight: 600;"></p>
+      </div>
+
+      <div id="checklist-content"></div>
+
+      <div class="cta-bar">
+        <button class="btn btn-ghost" id="btnNewSession">Neue Anzeige starten</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ============ Konfiguration ============
+    // Auf Vercel-Deploy: gleiche Origin → relative URLs
+    // Falls du das Frontend separat hostest, hier die Backend-URL eintragen:
+    const API_BASE = ''; // z.B. 'https://api.deinkfzpartner.de'
+
+    // ============ State ============
+    const state = {
+      analyse: null,
+      sourceUrl: null,
+      checkliste: null,
+      checked: new Set(),
+    };
+
+    // ============ DOM-Helpers ============
+    const $ = (id) => document.getElementById(id);
+    function show(id) {
+      document.querySelectorAll('.screen').forEach(el => el.classList.add('hidden'));
+      $(id).classList.remove('hidden');
+      $(id).classList.add('fade-in');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function setStep(n) {
+      $('step-badge').textContent = `SCHRITT ${n}`;
+    }
+    function showError(elId, msg) {
+      const el = $(elId);
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 6000);
+    }
+
+    // ============ Tabs ============
+    document.querySelectorAll('.tab').forEach(t => {
+      t.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        const tab = t.dataset.tab;
+        $('field-url').classList.toggle('hidden', tab !== 'url');
+        $('field-text').classList.toggle('hidden', tab !== 'text');
+      });
+    });
+
+    // ============ Schritt 1: Anzeige analysieren ============
+    $('btnAnalyze').addEventListener('click', async () => {
+      const url = $('urlInput').value.trim();
+      const text = $('textInput').value.trim();
+      if (!url && !text) {
+        showError('error-input', 'Bitte URL einfügen oder Anzeigentext einfügen.');
+        return;
+      }
+
+      show('screen-loading');
+      $('loading-text').textContent = url ? 'Hole Anzeige & analysiere…' : 'Analysiere Anzeige…';
+
+      try {
+        const res = await fetch(`${API_BASE}/api/analyze`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: url || undefined, text: text || undefined }),
+        });
+        const data = await res.json();
+
+        // Scraping fehlgeschlagen → auf Copy-Paste umschalten
+        if (!data.ok && data.fallback === 'paste') {
+          show('screen-input');
+          document.querySelector('[data-tab="text"]').click();
+          showError('error-input', `${data.error} Bitte Anzeigentext direkt einfügen.`);
+          return;
+        }
+        if (!data.ok) {
+          show('screen-input');
+          showError('error-input', data.error || 'Analyse fehlgeschlagen.');
+          return;
+        }
+
+        state.analyse = data.analyse;
+        state.sourceUrl = data.sourceUrl;
+        renderAnalyse(data.analyse);
+        setStep(1);
+        show('screen-result');
+      } catch (e) {
+        show('screen-input');
+        showError('error-input', `Verbindungsfehler: ${e.message}`);
+      }
+    });
+
+    // ============ Render: Anzeigen-Analyse ============
+    function renderAnalyse(a) {
+      // Verdict-Banner
+      const v = a.empfehlung || {};
+      const ampelClass = v.ampel === 'gruen' ? 'verdict-gruen' : (v.ampel === 'rot' ? 'verdict-rot' : 'verdict-gelb');
+      const emoji = v.ampel === 'gruen' ? '✅' : (v.ampel === 'rot' ? '🛑' : '⚠️');
+      const headline = v.kurzfazit === 'hinfahren' ? 'Hinfahren!' :
+                       v.kurzfazit === 'finger_weg' ? 'Finger weg!' : 'Erst Fragen klären';
+
+      $('verdict-container').innerHTML = `
+        <div class="verdict ${ampelClass} fade-in">
+          <div class="verdict-emoji">${emoji}</div>
+          <div class="verdict-headline">${escape(headline)}</div>
+          <div class="verdict-text">${escape(v.begruendung || '')}</div>
+        </div>
+      `;
+
+      const stack = $('result-stack');
+      stack.innerHTML = '';
+
+      // Fragen-Block (oben — wichtigster Punkt)
+      if (a.verkaeufer_fragen) {
+        stack.appendChild(qboxCard(a.verkaeufer_fragen));
+      }
+
+      // Vollständigkeit
+      if (a.vollstaendigkeit) {
+        stack.appendChild(vollstaendigkeitCard(a.vollstaendigkeit));
+      }
+
+      // Plausibilität
+      if (a.plausibilitaet) {
+        stack.appendChild(plausibilitaetCard(a.plausibilitaet, a.geschaetzte_marktpreis_range_eur));
+      }
+
+      // Rote Flaggen
+      if (Array.isArray(a.rote_flaggen) && a.rote_flaggen.length > 0) {
+        stack.appendChild(roteFlaggenCard(a.rote_flaggen));
+      }
+
+      // Fahrzeug-Daten
+      if (a.fahrzeug) {
+        stack.appendChild(fahrzeugCard(a.fahrzeug));
+      }
+    }
+
+    function qboxCard(text) {
+      const div = document.createElement('div');
+      div.className = 'qbox';
+      div.innerHTML = `
+        <div class="card-title"><span class="icon">💬</span> Fragen an den Verkäufer</div>
+        <div class="qbox-text">${escape(text)}</div>
+        <button class="copy-btn" id="copyQuestions">📋 Text kopieren</button>
+      `;
+      setTimeout(() => {
+        const btn = div.querySelector('#copyQuestions');
+        btn.addEventListener('click', () => {
+          navigator.clipboard.writeText(text);
+          btn.textContent = '✓ Kopiert';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = '📋 Text kopieren';
+            btn.classList.remove('copied');
+          }, 2000);
+        });
+      }, 0);
+      return div;
+    }
+
+    function vollstaendigkeitCard(v) {
+      const score = Math.max(0, Math.min(10, v.score || 0));
+      const circumference = 2 * Math.PI * 28;
+      const offset = circumference * (1 - score / 10);
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.innerHTML = `
+        <div class="card-title"><span class="icon">📊</span> Anzeigen-Vollständigkeit</div>
+        <div style="display:flex; align-items:center; gap: 18px;">
+          <div class="score-ring">
+            <svg width="64" height="64">
+              <circle class="score-ring-bg" cx="32" cy="32" r="28" stroke-width="6" fill="none"/>
+              <circle class="score-ring-fg" cx="32" cy="32" r="28" stroke-width="6" fill="none"
+                stroke-dasharray="${circumference}" stroke-dashoffset="${offset}" stroke-linecap="round"/>
+            </svg>
+            <div class="score-ring-text">${score}<span style="font-size:11px;color:var(--text-dim)">/10</span></div>
+          </div>
+          <div style="flex:1; font-size: 13px; color: var(--text-dim); line-height: 1.5;">
+            ${v.fehlende_pflichtinfos?.length
+              ? `<strong style="color:var(--text); display:block; margin-bottom:6px;">Was fehlt:</strong>
+                 <ul style="padding-left: 18px; margin: 0;">
+                   ${v.fehlende_pflichtinfos.map(x => `<li style="margin-bottom:3px;">${escape(x)}</li>`).join('')}
+                 </ul>`
+              : '<span>Anzeige wirkt vollständig.</span>'}
+          </div>
+        </div>
+      `;
+      return div;
+    }
+
+    function plausibilitaetCard(p, range) {
+      const div = document.createElement('div');
+      div.className = 'card';
+      const ampelText = p.ampel === 'gruen' ? 'Plausibel' : p.ampel === 'rot' ? 'Auffällig' : 'Teils ungewöhnlich';
+      const pillCls = p.ampel === 'gruen' ? 'pill-green' : p.ampel === 'rot' ? 'pill-red' : 'pill-yellow';
+      div.innerHTML = `
+        <div class="card-title"><span class="icon">⚖️</span> Plausibilitäts-Check
+          <span class="pill ${pillCls}" style="margin-left:auto;">${ampelText}</span>
+        </div>
+        <div style="font-size: 13px; line-height: 1.55; color: var(--text);">
+          <p style="margin-bottom: 8px;"><strong style="color:var(--text-dim); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:2px;">Preis</strong>${escape(p.preis_einschaetzung || '–')}</p>
+          <p style="margin-bottom: 8px;"><strong style="color:var(--text-dim); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:2px;">KM / Baujahr</strong>${escape(p.km_baujahr_check || '–')}</p>
+          ${range && range.min ? `<p style="margin-bottom: 8px;"><strong style="color:var(--text-dim); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:2px;">Marktpreis-Schätzung</strong>${range.min.toLocaleString('de-DE')} – ${range.max.toLocaleString('de-DE')} € <span style="color:var(--text-faint);">(${escape(range.begruendung || '')})</span></p>` : ''}
+          ${(p.auffaelligkeiten || []).length ? `<ul style="margin-top:6px; padding-left: 18px;">${p.auffaelligkeiten.map(x => `<li style="margin-bottom:3px; color: var(--text-dim);">${escape(x)}</li>`).join('')}</ul>` : ''}
+        </div>
+      `;
+      return div;
+    }
+
+    function roteFlaggenCard(flags) {
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.innerHTML = `
+        <div class="card-title"><span class="icon">🚩</span> Rote Flaggen</div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          ${flags.map(f => `
+            <div class="flag">
+              <div class="flag-icon">${f.schwere === 'kritisch' ? '🛑' : f.schwere === 'mittel' ? '⚠️' : '⚪'}</div>
+              <div>
+                <div class="flag-phrase">„${escape(f.phrase_aus_anzeige || '')}"</div>
+                <div class="flag-why">${escape(f.warum_problem || '')}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      return div;
+    }
+
+    function fahrzeugCard(f) {
+      const div = document.createElement('div');
+      div.className = 'card';
+      const fields = [
+        ['Marke', f.marke], ['Modell', f.modell],
+        ['Motor', f.variante_motor], ['Baujahr', f.baujahr],
+        ['Erstzulassung', f.erstzulassung], ['KM', f.km ? f.km.toLocaleString('de-DE') : null],
+        ['Preis', f.preis_eur ? f.preis_eur.toLocaleString('de-DE') + ' €' : null],
+        ['Kraftstoff', f.kraftstoff], ['Getriebe', f.getriebe],
+        ['Vorbesitzer', f.vorbesitzer], ['TÜV bis', f.tuev_bis], ['Farbe', f.farbe],
+      ].filter(([_, v]) => v !== null && v !== undefined && v !== '');
+      div.innerHTML = `
+        <div class="card-title"><span class="icon">🚗</span> Erkannte Fahrzeug-Daten</div>
+        <div class="data-grid">
+          ${fields.map(([k, v]) => `<div class="data-row"><div class="data-key">${k}</div><div class="data-val">${escape(String(v))}</div></div>`).join('')}
+        </div>
+        ${f.ausstattung_highlights?.length ? `<div style="margin-top: 14px;"><div class="data-key" style="margin-bottom: 6px;">Ausstattung</div><div style="font-size:12px; color:var(--text-dim); line-height:1.6;">${f.ausstattung_highlights.map(escape).join(' · ')}</div></div>` : ''}
+      `;
+      return div;
+    }
+
+    // ============ Navigation Schritt 1 → 2 ============
+    $('btnToStep2').addEventListener('click', () => {
+      // Vorausfüllen aus Analyse-Daten
+      const f = state.analyse?.fahrzeug || {};
+      $('v-marke').value = f.marke || '';
+      $('v-modell').value = f.modell || '';
+      $('v-motor').value = f.variante_motor || '';
+      $('v-baujahr').value = f.baujahr || '';
+      $('v-ez').value = f.erstzulassung || '';
+      $('v-km').value = f.km || '';
+      $('v-vorbesitzer').value = f.vorbesitzer || '';
+      setStep(2);
+      show('screen-vehicle');
+    });
+
+    $('btnNewAnalysis').addEventListener('click', () => {
+      $('urlInput').value = '';
+      $('textInput').value = '';
+      state.analyse = null;
+      setStep(1);
+      show('screen-input');
+    });
+
+    $('btnBackToResult').addEventListener('click', () => {
+      setStep(1);
+      show('screen-result');
+    });
+
+    // ============ Schritt 2: Checkliste erstellen ============
+    $('btnChecklist').addEventListener('click', async () => {
+      const fahrzeugDaten = {
+        marke: $('v-marke').value.trim(),
+        modell: $('v-modell').value.trim(),
+        variante_motor: $('v-motor').value.trim() || null,
+        baujahr: parseInt($('v-baujahr').value) || null,
+        erstzulassung: $('v-ez').value.trim() || null,
+        km: parseInt($('v-km').value) || null,
+        vorbesitzer: parseInt($('v-vorbesitzer').value) || null,
+      };
+      if (!fahrzeugDaten.marke || !fahrzeugDaten.modell) {
+        showError('error-vehicle', 'Bitte mindestens Marke + Modell ausfüllen.');
+        return;
+      }
+
+      show('screen-loading');
+      $('loading-text').textContent = `Erstelle Checkliste für ${fahrzeugDaten.marke} ${fahrzeugDaten.modell}…`;
+
+      try {
+        const res = await fetch(`${API_BASE}/api/checklist`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fahrzeugDaten,
+            verkaeuferAntworten: $('v-antworten').value.trim() || null,
+            anzeigenAnalyse: state.analyse,
+          }),
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          show('screen-vehicle');
+          showError('error-vehicle', data.error || 'Erstellung fehlgeschlagen.');
+          return;
+        }
+        state.checkliste = data.checkliste;
+        state.checked.clear();
+        renderChecklist(data.checkliste);
+        setStep(2);
+        show('screen-checklist');
+      } catch (e) {
+        show('screen-vehicle');
+        showError('error-vehicle', `Verbindungsfehler: ${e.message}`);
+      }
+    });
+
+    $('btnBackToVehicle').addEventListener('click', () => show('screen-vehicle'));
+    $('btnNewSession').addEventListener('click', () => {
+      state.analyse = null;
+      state.checkliste = null;
+      $('urlInput').value = ''; $('textInput').value = '';
+      ['v-marke','v-modell','v-motor','v-baujahr','v-ez','v-km','v-vorbesitzer','v-antworten']
+        .forEach(id => { const e = $(id); if (e) e.value = ''; });
+      setStep(1);
+      show('screen-input');
+    });
+
+    // ============ Render: Checkliste ============
+    function renderChecklist(c) {
+      $('check-fahrzeug-label').textContent = c.fahrzeug_label || '';
+      const wrap = $('checklist-content');
+      wrap.innerHTML = '';
+
+      // Modell-Krankheiten
+      if (c.modell_krankheiten?.length) {
+        const sec = document.createElement('div');
+        sec.className = 'stack';
+        sec.style.marginBottom = '20px';
+        sec.innerHTML = `
+          <div class="card" style="border-color: var(--orange); background: linear-gradient(180deg, rgba(249,115,22,0.06) 0%, var(--card) 100%);">
+            <div class="card-title"><span class="icon">⚙️</span> Typische Schwachstellen — speziell für dieses Modell</div>
+            <div>
+              ${c.modell_krankheiten.map(k => `
+                <div class="krankheit ${k.wahrscheinlichkeit || 'mittel'}">
+                  <div class="krankheit-head">
+                    <div class="krankheit-titel">${escape(k.titel)}</div>
+                    <span class="pill pill-${k.wahrscheinlichkeit === 'hoch' ? 'red' : k.wahrscheinlichkeit === 'niedrig' ? 'green' : 'yellow'}">${escape(k.wahrscheinlichkeit || 'mittel')}</span>
+                  </div>
+                  <div class="krankheit-detail">
+                    <strong>So prüfst du es</strong>${escape(k.wie_pruefen || '')}
+                    <strong>Symptom</strong>${escape(k.symptom || '')}
+                    <strong>Reparaturkosten</strong>${escape(k.kosten_falls_kaputt_eur || '–')}
+                    ${k.deal_breaker ? '<div style="margin-top:8px;"><span class="pill pill-red">Deal-Breaker falls vorhanden</span></div>' : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        wrap.appendChild(sec);
+      }
+
+      // Checkliste (Akkordeon)
+      if (c.checkliste?.length) {
+        const stack = document.createElement('div');
+        stack.className = 'stack';
+        stack.style.marginBottom = '20px';
+        c.checkliste.forEach((kat, i) => {
+          const acc = document.createElement('div');
+          acc.className = 'acc' + (i === 0 ? ' open' : '');
+          const items = (kat.punkte || []);
+          acc.innerHTML = `
+            <button class="acc-head">
+              <span>${kategoryIcon(kat.icon)} ${escape(kat.kategorie)}</span>
+              <span style="display:flex;align-items:center;gap:10px;"><span class="count">${items.length}</span><span class="acc-arrow">›</span></span>
+            </button>
+            <div class="acc-body">
+              ${items.map((p, j) => {
+                const id = `chk_${i}_${j}`;
+                return `
+                  <div class="check-item" data-id="${id}">
+                    <div class="check-box" data-id="${id}">✓</div>
+                    <div style="flex:1;">
+                      <div class="check-titel">${escape(p.titel)}</div>
+                      <div class="check-wie">${escape(p.wie)}</div>
+                      ${p.rote_flagge ? `<div class="check-rot"><strong>🚩 Rote Flagge:</strong> ${escape(p.rote_flagge)}</div>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+          acc.querySelector('.acc-head').addEventListener('click', () => acc.classList.toggle('open'));
+          acc.querySelectorAll('.check-box, .check-item').forEach(el => {
+            if (el.classList.contains('check-item') && !el.classList.contains('check-box')) {
+              // nur Box-Click toggelt, damit man Text auswählen kann
+            }
+          });
+          acc.querySelectorAll('.check-box').forEach(box => {
+            box.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const item = box.closest('.check-item');
+              item.classList.toggle('done');
+            });
+          });
+          stack.appendChild(acc);
+        });
+        wrap.appendChild(stack);
+      }
+
+      // Verhandlungstipps
+      if (c.verhandlungstipps?.length) {
+        const div = document.createElement('div');
+        div.className = 'stack';
+        div.style.marginBottom = '20px';
+        div.innerHTML = `
+          <div class="card">
+            <div class="card-title"><span class="icon">💰</span> Verhandlungstipps</div>
+            <ul style="padding-left: 18px; font-size: 13px; line-height: 1.6; color: var(--text);">
+              ${c.verhandlungstipps.map(t => `<li style="margin-bottom: 6px;">${escape(t)}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+        wrap.appendChild(div);
+      }
+
+      // Deal-Breaker
+      if (c.deal_breaker?.length) {
+        const div = document.createElement('div');
+        div.className = 'stack';
+        div.style.marginBottom = '20px';
+        div.innerHTML = `
+          <div class="card" style="border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.04);">
+            <div class="card-title" style="color: #FCA5A5;"><span class="icon">🛑</span> Bei diesen Punkten: SOFORT ABBRECHEN</div>
+            <ul style="padding-left: 18px; font-size: 13px; line-height: 1.6; color: var(--text);">
+              ${c.deal_breaker.map(d => `<li style="margin-bottom: 6px;">${escape(d)}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+        wrap.appendChild(div);
+      }
+
+      // Dokumente
+      if (c.muss_dokumente_kontrolle?.length) {
+        const div = document.createElement('div');
+        div.className = 'stack';
+        div.style.marginBottom = '20px';
+        div.innerHTML = `
+          <div class="card">
+            <div class="card-title"><span class="icon">📋</span> Diese Dokumente musst du sehen</div>
+            <ul style="padding-left: 18px; font-size: 13px; line-height: 1.6; color: var(--text);">
+              ${c.muss_dokumente_kontrolle.map(d => `<li style="margin-bottom: 6px;">${escape(d)}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+        wrap.appendChild(div);
+      }
+
+      // Pep-Talk
+      if (c.pep_talk) {
+        const div = document.createElement('div');
+        div.className = 'stack';
+        div.style.marginBottom = '20px';
+        div.innerHTML = `
+          <div class="card" style="background: linear-gradient(135deg, rgba(255,214,0,0.08) 0%, var(--card) 100%); border-color: rgba(255,214,0,0.3);">
+            <div class="card-title" style="color: var(--accent);"><span class="icon">💪</span> Du schaffst das.</div>
+            <p style="font-size: 14px; line-height: 1.6; color: var(--text);">${escape(c.pep_talk)}</p>
+          </div>
+        `;
+        wrap.appendChild(div);
+      }
+    }
+
+    function kategoryIcon(icon) {
+      const map = { car: '🚗', engine: '⚙️', seat: '🪑', road: '🛣️', document: '📋' };
+      return map[icon] || '✓';
+    }
+
+    // ============ Util: HTML-escape ============
+    function escape(s) {
+      if (s === null || s === undefined) return '';
+      return String(s)
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    // ============ Service Worker (PWA) ============
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
